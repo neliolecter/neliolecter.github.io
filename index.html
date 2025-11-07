@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NB MANAGEMENT SOLUTION LTDA — Consultoria Profissional, Científica e Técnica</title>
+  <meta name="description" content="NB MANAGEMENT SOLUTION LTDA — consultoria profissional, científica e técnica. Projetos de melhoria operacional, governança de dados e PMO para empresas que buscam escala com qualidade." />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!--
+    NB MANAGEMENT SOLUTION LTDA
+    Email: nelio@nbmanagementsolution.org
+    Endereço: Rua Jose Carlos de Oliveira Filho, 150
+    Tema: Other Professional, Scientific, and Technical Services
+    Conformidade: sem campo de telefone; acessibilidade ARIA; política de privacidade básica; sem rastreadores.
+  -->
+  <style>
+    :root{
+      --bg:#0e1116;
+      --card:#111621;
+      --ink:#0b1220;
+      --text:#e8ecf2;
+      --muted:#b8c2cf;
+      --brand:#4c8bf5;
+      --brand-2:#7aa7ff;
+      --line:#233046;
+      --success:#22c55e;
+      --danger:#ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 650px at 78% 10%, rgba(76,139,245,.18) 0%, transparent 60%),
+        radial-gradient(900px 500px at 15% 20%, rgba(122,167,255,.12) 0%, transparent 60%),
+        linear-gradient(180deg, #0b0f16 0%, #0f1320 100%);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ====== Layout ====== */
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    .nav{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:saturate(160%) blur(8px);
+      background:rgba(14,17,22,.6);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:34px;height:34px;border-radius:10px;
+      background: conic-gradient(from 210deg, var(--brand), var(--brand-2));
+      box-shadow: 0 0 0 3px rgba(76,139,245,.25), inset 0 0 40px rgba(255,255,255,.18);
+    }
+    .brand strong{letter-spacing:.06em}
+    .nav a{
+      padding:10px 12px;border-radius:12px;color:var(--muted);
+      transition:.25s ease;
+    }
+    .nav a:hover,.nav a:focus{outline:none;color:var(--text);background:rgba(255,255,255,.06)}
+    .cta{
+      background:linear-gradient(180deg, var(--brand) 0%, var(--brand-2) 100%);
+      color:#0b1020;font-weight:700;border:0;border-radius:14px;padding:10px 16px;
+      box-shadow:var(--shadow);transition:transform .15s ease;
+    }
+    .cta:hover{transform:translateY(-1px)}
+    /* ====== Hero (split grid) ====== */
+    .hero{
+      position:relative;isolation:isolate;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height:86vh;
+      gap:0;
+    }
+    .hero-left{
+      padding:80px 6vw 60px 6vw;
+      display:flex;flex-direction:column;justify-content:center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0) 65%),
+        radial-gradient(800px 400px at 20% 25%, rgba(124, 165, 255, .12) 0%, transparent 60%);
+      border-right:1px solid rgba(255,255,255,.06);
+    }
+    .eyebrow{
+      font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)
+    }
+    .title{
+      margin:12px 0 8px;font-size: clamp(36px, 6vw, 72px);
+      line-height:1.04;letter-spacing:.01em
+    }
+    .subtitle{
+      font-size: clamp(16px, 1.9vw, 20px);
+      color:#d2d9e4;max-width:44ch
+    }
+    .hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+    .btn{
+      padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.02);color:var(--text);transition:.25s ease
+    }
+    .btn:hover{background:rgba(255,255,255,.08)}
+    .hero-right{
+      position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;padding:40px;
+      background:
+        radial-gradient(1000px 600px at 70% 20%, rgba(76,139,245,.20) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    }
+    .hero-visual{
+      position:relative;max-width:520px;width:92%;
+      border-radius:20px;border:1px solid rgba(255,255,255,.08);
+      overflow:hidden;box-shadow:var(--shadow);
+      background:#0b1020;
+    }
+    .hero-visual::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: url("main.jpg"); /* ← локальное фото */
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.1) brightness(.88) saturate(1.1);
+  transform: scale(1.02);
+}
+    .hero-overlay{
+      position:absolute;inset:auto 0 0 0;height:46%;
+      background:linear-gradient(180deg, rgba(11,16,32,0) 0%, rgba(11,16,32,.9) 100%);
+    }
+    .hero-caption{
+      position:absolute;left:16px;bottom:14px;right:16px;z-index:2;
+      color:#dbe5f6;font-size:.95rem
+    }
+    /* ====== Sections ====== */
+    section{padding:84px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:26px}
+    .section-head h2{margin:0;font-size: clamp(26px, 3.4vw, 40px)}
+    .section-head p{margin:0;color:var(--muted);max-width:70ch}
+    .grid-3{
+      display:grid;gap:22px;grid-template-columns:repeat(3,1fr)
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)
+    }
+    .card h3{margin:.2rem 0 8px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;font-size:.85rem;color:#0c1224;
+      background:linear-gradient(180deg, #cfe0ff 0%, #a7c2ff 100%);
+      margin-bottom:10px;font-weight:700;letter-spacing:.03em
+    }
+    .muted{color:var(--muted)}
+    /* ====== Timeline / Process ====== */
+    .timeline{
+      position:relative;margin-top:8px
+    }
+    .timeline::before{
+      content:"";position:absolute;left:24px;top:6px;bottom:6px;width:2px;background:var(--line)
+    }
+    .step{
+      position:relative;padding-left:66px;padding-right:10px;margin:20px 0
+    }
+    .dot{
+      position:absolute;left:16px;top:2px;width:18px;height:18px;border-radius:50%;
+      background:var(--brand);box-shadow:0 0 0 6px rgba(76,139,245,.20)
+    }
+    .step h4{margin:2px 0 6px}
+    /* ====== Footer ====== */
+    footer{padding:36px 0;color:var(--muted)}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .mini{font-size:.92rem}
+    .links a{margin-right:12px}
+
+    /* ====== Modal ====== */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+      background:rgba(7,9,14,.7);backdrop-filter:blur(8px);z-index:100;
+      padding:24px
+    }
+    .modal[open]{display:flex}
+    .dialog{
+      width:min(680px, 92vw);border-radius:18px;border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg, #121828 0%, #0e1424 100%);box-shadow:var(--shadow);padding:0;overflow:hidden
+    }
+    .dialog header{
+      padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06);
+      display:flex;align-items:center;justify-content:space-between
+    }
+    .dialog h3{margin:0}
+    .dialog .body{padding:18px 20px 24px}
+    .close{
+      background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer;border-radius:8px;padding:4px
+    }
+    .close:hover{color:var(--text);background:rgba(255,255,255,.06)}
+    .form{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px
+    }
+    .form .full{grid-column:1/-1}
+    label{display:block;font-size:.92rem;color:#c9d6ea;margin-bottom:6px}
+    input[type="text"], input[type="email"], textarea{
+      width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+      background:#0c1222;color:var(--text);outline:none;transition:.2s ease
+    }
+    input:focus, textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(76,139,245,.25)}
+    textarea{min-height:140px;resize:vertical}
+    .note{
+      background:#0e152a;border:1px dashed rgba(255,255,255,.12);
+      padding:12px;border-radius:12px;color:#c7d4eb
+    }
+    .actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.18)}
+    .primary{
+      background:linear-gradient(180deg, var(--brand) 0%, var(--brand-2) 100%);color:#0b1020;font-weight:800;border:0
+    }
+    .primary:disabled{opacity:.6}
+    .confirm{
+      text-align:center;padding:22px
+    }
+    .confirm .ok{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18)
+    }
+
+    /* ====== Utilities ====== */
+    .kicker{font-size:.95rem;color:#d2def2}
+    .em{color:#b9c9e6}
+    .check{
+      width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;
+      background:#0f1a32;border:1px solid rgba(255,255,255,.18);margin-right:8px
+    }
+    .ok{color:var(--success)}
+    .warn{color:#f59e0b}
+    .x{color:var(--danger)}
+
+    /* ====== Responsive ====== */
+    @media (max-width: 980px){
+      .grid-3{grid-template-columns:1fr}
+      .form{grid-template-columns:1fr}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-right{min-height:46vh}
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== NAV ====== -->
+  <nav class="nav" role="navigation" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="NB Management Solution LTDA — início">
+        <span class="logo" aria-hidden="true"></span>
+        <strong>NB MANAGEMENT</strong>
+      </a>
+      <div class="links" role="menubar" aria-label="Menu">
+        <a href="#sobre" role="menuitem">Quem Somos</a>
+        <a href="#servicos" role="menuitem">Especialidades</a>
+        <a href="#diferenciais" role="menuitem">Diferenciais</a>
+        <a href="#processo" role="menuitem">Nosso Processo</a>
+        <a href="#contatos" role="menuitem">Contatos</a>
+      </div>
+      <button class="cta" id="openForm" aria-haspopup="dialog" aria-controls="modalForm">
+        Fale Conosco
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <header id="top" class="hero" role="banner">
+    <div class="hero-grid container">
+      <div class="hero-left">
+        <div class="eyebrow">ampliando capacidades estratégicas</div>
+        <h1 class="title">Consultoria técnica que transforma dados em progresso real</h1>
+        <p class="subtitle">
+          A <strong>NB MANAGEMENT SOLUTION LTDA</strong> projeta e
+          implementa soluções profissionais, científicas e técnicas para
+          organizações que buscam escala com governança, precisão analítica e
+          qualidade operacional. Unimos método, estatística aplicada e
+          engenharia de processos para gerar impacto mensurável.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#servicos" aria-label="Ir para especialidades">Ver Especialidades</a>
+          <button class="btn" id="openForm2" aria-haspopup="dialog" aria-controls="modalForm">Iniciar Conversa</button>
+          <a class="btn" href="#diferenciais" aria-label="Ir para diferenciais">Por que a NB?</a>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-visual">
+          <div class="hero-overlay"></div>
+          <div class="hero-caption">Inteligência operacional apoiada por ciência de dados, auditoria de processos e engenharia de qualidade.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== SOBRE ====== -->
+  <section id="sobre" aria-labelledby="sobre-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sobre-h">Quem é a NB — <span class="em">precisão técnica com visão de negócio</span></h2>
+        <p>Atuamos do diagnóstico à execução, sempre com métricas e governança.</p>
+      </div>
+      <div class="card">
+        <p>
+          Fundada para atender organizações que precisavam de <em>resultados comprováveis</em>, a NB MANAGEMENT SOLUTION LTDA integra competências de consultoria profissional, científica e técnica para resolver gargalos críticos de crescimento. Trabalhamos em ambientes regulados e de alta exigência, onde rastreabilidade, segurança e reprodutibilidade são indispensáveis.
+        </p>
+        <p>
+          Nosso time combina engenharia de processos, estatística aplicada, design de serviços e gestão de mudanças. Transformamos dados brutos em evidências e decisões, reduzindo variabilidade, prazos e custos sem comprometer conformidade.
+        </p>
+        <p>
+          Acreditamos em projetos curtos, com hipóteses claras e <abbr title="Key Performance Indicators">KPIs</abbr> definidos, entregando ganhos graduais a cada iteração. Usamos padrões abertos, documentação acessível e automação leve para garantir transferência de conhecimento.
+        </p>
+        <p>
+          Operamos com confidencialidade e ética, respeitando requisitos legais, políticas internas e diretrizes internacionais de proteção de dados. Nossos relatórios são auditáveis e adotam linguagem executiva para facilitar tomada de decisão.
+        </p>
+        <p>
+          Estamos sediados na <strong>Rua Jose Carlos de Oliveira Filho, 150</strong>, e atendemos organizações em diferentes setores — serviços, indústria leve, tecnologia, educação e saúde suplementar — sempre adaptando o método ao contexto e à maturidade analítica de cada cliente.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVIÇOS ====== -->
+  <section id="servicos" aria-labelledby="servicos-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="servicos-h">Especialidades que entregam valor mensurável</h2>
+        <p>Três frentes para ganhar escala com qualidade e compliance.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" aria-labelledby="s1">
+          <span class="badge" aria-hidden="true">Governança &amp; Dados</span>
+          <h3 id="s1">Governança de Dados e Qualidade da Informação</h3>
+          <p class="muted">
+            Desenhamos catálogos, dicionários de dados e políticas de acesso baseadas em papéis, reduzindo riscos e retrabalho. Implementamos rotinas de <em>data quality</em> com regras de validação, monitoramento de integridade e trilhas de auditoria.
+          </p>
+          <p class="muted">
+            Nossas entregas incluem mapeamento de fontes, classificação de sensibilidade, métricas de completude/consistência e painéis executivos. A governança habilita projetos analíticos confiáveis e acelera ciclos de decisão.
+          </p>
+          <p class="muted">
+            Trabalhamos com ferramentas já existentes do cliente, evitando lock-in, e priorizamos interoperabilidade via padrões abertos (CSV, Parquet, APIs REST/JSON).
+          </p>
+        </article>
+
+        <article class="card" aria-labelledby="s2">
+          <span class="badge" aria-hidden="true">Operações &amp; Eficiência</span>
+          <h3 id="s2">Excelência Operacional e Redesenho de Processos</h3>
+          <p class="muted">
+            Conduzimos <em>value stream mapping</em>, análise de variabilidade e simulação de capacidade para eliminar gargalos. Reprojetamos fluxos com <em>Lean</em> e <em>Six Sigma</em>, definimos SLAs e desenhamos controles de qualidade.
+          </p>
+          <p class="muted">
+            Os resultados típicos incluem redução de tempo de ciclo, padronização de rotinas críticas e melhoria de experiência do usuário interno e externo, sempre com documentação visual acessível.
+          </p>
+          <p class="muted">
+            Implantamos painéis operacionais e ritos de governança que sustentam os ganhos após o projeto, capacitando times para autonomia.
+          </p>
+        </article>
+
+        <article class="card" aria-labelledby="s3">
+          <span class="badge" aria-hidden="true">Projetos &amp; Portfólio</span>
+          <h3 id="s3">PMO Enxuto e Gestão de Portfólio</h3>
+          <p class="muted">
+            Estruturamos um PMO pragmático focado em priorização por valor, critérios de viabilidade e gerenciamento de riscos. Nossas rotinas evitam burocracia, mas asseguram transparência e previsibilidade de entregas.
+          </p>
+          <p class="muted">
+            Criamos OKRs, modelos de business case e métricas de throughput que conectam estratégia e execução. Facilitamos comitês executivos com linguagem clara e indicadores comparáveis.
+          </p>
+          <p class="muted">
+            O resultado é uma carteira que financia o que traz impacto, desativa iniciativas de baixo retorno e encurta o caminho da ideia à produção.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DIFERENCIAIS ====== -->
+  <section id="diferenciais" aria-labelledby="dif-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="dif-h">Por que escolher a NB — <span class="em">três compromissos inegociáveis</span></h2>
+        <p>Menos promessas vagas, mais evidências e transferência de conhecimento.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Resultados auditáveis</h3>
+          <p class="muted">
+            Cada projeto nasce com hipóteses, linha de base e KPIs definidos. Medimos efeito, custo e prazo com método estatístico simples e transparente, para que a diretoria possa auditar a evolução sem dependência do fornecedor.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Método adaptável</h3>
+          <p class="muted">
+            Aplicamos práticas de mercado (Lean, DMAIC, design de serviços) sem engessar a operação. Ajustamos o nível de formalidade ao contexto e maturidade da equipe, mantendo rastreabilidade e segurança de dados.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Entrega com capacitação</h3>
+          <p class="muted">
+            Toda solução vem com documentação viva, tutoriais e sessões de transferência. Nosso objetivo é que o cliente mantenha e evolua a iniciativa sem consultor residente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROCESSO ====== -->
+  <section id="processo" aria-labelledby="proc-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="proc-h">Como operamos — <span class="em">três etapas com pontes claras</span></h2>
+        <p>Foco em decisões rápidas e ganhos contínuos, sem projetos intermináveis.</p>
+      </div>
+
+      <div class="card timeline" aria-label="Linha do tempo do processo de trabalho">
+        <div class="step">
+          <span class="dot" aria-hidden="true"></span>
+          <h4>1) Diagnóstico mensurável</h4>
+          <p class="muted">
+            Imersão rápida com entrevistas, leitura de dados e visitas ao processo. Definimos o problema com números, priorizamos causas prováveis e acordamos as métricas de sucesso. Entregável: relatório executivo e backlog priorizado.
+          </p>
+        </div>
+        <div class="step">
+          <span class="dot" aria-hidden="true"></span>
+          <h4>2) Design e experimentação</h4>
+          <p class="muted">
+            Construímos soluções mínimas viáveis para validar hipóteses: pilotos de fluxo, regras de qualidade, painéis e ritos de governança. Medimos efeito com testes A/B quando aplicável e ajustamos o desenho antes da escala.
+          </p>
+        </div>
+        <div class="step">
+          <span class="dot" aria-hidden="true"></span>
+          <h4>3) Escala com governança</h4>
+          <p class="muted">
+            Documentamos o padrão, treinamos a equipe, implantamos controles e painéis. Estabelecemos ritos de acompanhamento e critérios de descontinuidade para manter foco no que gera valor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FRASES PARA FORM ====== -->
+  <section id="frases" aria-labelledby="frases-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="frases-h">Pronto para conversar? — <span class="em">mensagens que costumamos receber</span></h2>
+        <p>Use como inspiração ao entrar em contato pelo formulário.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>“Precisamos reduzir tempo de ciclo sem perder qualidade.”</h3>
+          <p class="muted">Buscamos oportunidades de fluxo, padronização e automação leve com medição contínua do efeito.</p>
+        </div>
+        <div class="card">
+          <h3>“Temos dados, mas pouca confiança para decidir.”</h3>
+          <p class="muted">Mapeamos fontes, criamos regras de qualidade e trazemos governança simples para destravar iniciativas analíticas.</p>
+        </div>
+        <div class="card">
+          <h3>“Nosso portfólio está fragmentado.”</h3>
+          <p class="muted">Estruturamos um PMO enxuto com critérios de priorização e ritos que conectam estratégia e execução.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTATOS ====== -->
+  <section id="contatos" aria-labelledby="contatos-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="contatos-h">Fale com a NB</h2>
+        <p class="muted">Preferimos registro por e-mail para manter histórico e segurança. Sem telefone — em conformidade com as diretrizes da Apple.</p>
+      </div>
+      <div class="card">
+        <p class="kicker"><span class="check ok">●</span><strong>Endereço:</strong> Rua Jose Carlos de Oliveira Filho, 150</p>
+        <p class="kicker"><span class="check ok">●</span><strong>E-mail:</strong> <a href="mailto:nelio@nbmanagementsolution.org" rel="noopener">nelio@nbmanagementsolution.org</a></p>
+        <div class="actions">
+          <button class="btn primary" id="openForm3" aria-haspopup="dialog" aria-controls="modalForm">Abrir Formulário</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== RODAPÉ ====== -->
+  <footer role="contentinfo">
+    <div class="container foot">
+      <div class="mini">© <span id="y"></span> NB MANAGEMENT SOLUTION LTDA. Todos os direitos reservados.</div>
+      <div class="mini">Privacidade: coletamos apenas informações que você envia voluntariamente para responder ao seu contato. Não compartilhamos dados com terceiros e não utilizamos rastreadores.</div>
+    </div>
+  </footer>
+
+  <!-- ====== MODAL: FORM ====== -->
+  <div class="modal" id="modalForm" role="dialog" aria-modal="true" aria-labelledby="form-title" aria-describedby="form-desc">
+    <div class="dialog" role="document">
+      <header>
+        <h3 id="form-title">Entrar em contato</h3>
+        <button class="close" id="closeForm" aria-label="Fechar janela">×</button>
+      </header>
+      <div class="body">
+        <p id="form-desc" class="muted">Responda o que for possível; voltaremos por e-mail. Campos obrigatórios marcados com <span aria-hidden="true">*</span>.</p>
+        <form id="contact" class="form" novalidate>
+          <div class="full">
+            <label for="assunto">Assunto *</label>
+            <input id="assunto" name="assunto" type="text" autocomplete="off" required aria-required="true" placeholder="Ex.: Redesenho de processos em backoffice" />
+          </div>
+          <div>
+            <label for="nome">Seu nome *</label>
+            <input id="nome" name="nome" type="text" required aria-required="true" placeholder="Nome e sobrenome" />
+          </div>
+          <div>
+            <label for="empresa">Empresa</label>
+            <input id="empresa" name="empresa" type="text" placeholder="Razão social / área" />
+          </div>
+          <div class="full">
+            <label for="email">E-mail corporativo *</label>
+            <input id="email" name="email" type="email" inputmode="email" required aria-required="true" placeholder="voce@empresa.com" />
+          </div>
+          <div class="full">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" required aria-required="true" placeholder="Descreva o contexto, dor principal e o resultado esperado."></textarea>
+          </div>
+          <div class="full note" role="note">
+            <strong>Uso de dados:</strong> utilizaremos suas informações apenas para responder ao contato. Não pedimos telefone por política de segurança e design responsável.
+          </div>
+          <div class="full" style="display:flex;align-items:center;gap:8px">
+            <input id="consent" name="consent" type="checkbox" required aria-required="true" />
+            <label for="consent">Concordo em ser contatado por e-mail para tratar da demanda enviada *</label>
+          </div>
+          <div class="full actions">
+            <button type="button" class="btn ghost" id="cancelForm">Cancelar</button>
+            <button type="submit" class="btn primary" id="sendBtn">Enviar mensagem</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== MODAL: CONFIRMAÇÃO ====== -->
+  <div class="modal" id="modalOk" role="dialog" aria-modal="true" aria-labelledby="ok-title">
+    <div class="dialog" role="document">
+      <header>
+        <h3 id="ok-title">Mensagem enviada</h3>
+        <button class="close" id="closeOk" aria-label="Fechar confirmação">×</button>
+      </header>
+      <div class="confirm">
+        <p class="muted">Obrigado! Confirmamos o recebimento e responderemos em breve para <strong id="ok-mail">seu e-mail</strong>.</p>
+        <p class="muted">Você pode fechar esta janela com <kbd>Esc</kbd> ou clicar no botão abaixo.</p>
+        <p><button class="btn ok ok-btn" id="okButton">Entendi</button></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ano no rodapé
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // ====== Acessibilidade e controle dos modais ======
+    const modalForm = document.getElementById('modalForm');
+    const modalOk = document.getElementById('modalOk');
+    const openers = [document.getElementById('openForm'), document.getElementById('openForm2'), document.getElementById('openForm3')].filter(Boolean);
+    const closerForm = document.getElementById('closeForm');
+    const cancelForm = document.getElementById('cancelForm');
+    const closeOk = document.getElementById('closeOk');
+    const okButton = document.getElementById('okButton');
+    const contactForm = document.getElementById('contact');
+    const okMail = document.getElementById('ok-mail');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function openModal(m){
+      m.setAttribute('open','');
+      const firstFocusable = m.querySelector('button, [href], input, textarea, [tabindex]:not([tabindex="-1"])');
+      if(firstFocusable) firstFocusable.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(m){
+      m.removeAttribute('open');
+      document.body.style.overflow = '';
+    }
+
+    openers.forEach(btn => btn.addEventListener('click', () => openModal(modalForm)));
+    [closerForm, cancelForm].forEach(btn => btn.addEventListener('click', () => closeModal(modalForm)));
+    [closeOk, okButton].forEach(btn => btn.addEventListener('click', () => closeModal(modalOk)));
+
+    // Fechar com clique fora
+    [modalForm, modalOk].forEach(m => {
+      m.addEventListener('click', (e) => { if(e.target === m) closeModal(m); });
+    });
+    // Fechar com ESC
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        if(modalForm.hasAttribute('open')) closeModal(modalForm);
+        if(modalOk.hasAttribute('open')) closeModal(modalOk);
+      }
+    });
+
+    // ====== Validação simples + confirmação ======
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      // Verificação básica de campos obrigatórios
+      const required = ['assunto','nome','email','mensagem','consent'];
+      let ok = true;
+      required.forEach(id=>{
+        const el = document.getElementById(id);
+        if((el.type === 'checkbox' && !el.checked) || (el.value||'').trim()===''){
+          el.setAttribute('aria-invalid','true');
+          el.style.borderColor = 'var(--danger)';
+          ok = false;
+        }else{
+          el.removeAttribute('aria-invalid');
+          el.style.borderColor = 'rgba(255,255,255,.12)';
+        }
+      });
+      if(!ok){ sendBtn.focus(); return; }
+
+      // Aqui você integraria com back-end/API se desejar.
+      // Para esta entrega, apenas fecha o form e mostra confirmação.
+      const email = document.getElementById('email').value.trim();
+      okMail.textContent = email || 'o e-mail informado';
+      closeModal(modalForm);
+      openModal(modalOk);
+      contactForm.reset();
+    });
+
+    // ====== Suavizar foco em âncoras para acessibilidade ======
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(target){
+          e.preventDefault();
+          target.setAttribute('tabindex','-1');
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          setTimeout(()=> target.focus({preventScroll:true}), 600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
